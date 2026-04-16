@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Rasel Cloud"
+version = "1.0.0"
+
+[[services]]
+localPort = 5000
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "cd /home/runner/workspace/artifacts/rasel-cloud && pnpm next dev -p 5000"
+
+[services.production]
+
+[services.production.build]
+args = ["sh", "-c", "cd /home/runner/workspace/artifacts/rasel-cloud && pnpm next build"]
+
+[services.production.build.env]
+NODE_ENV = "production"
+
+[services.production.run]
+args = ["sh", "-c", "cd /home/runner/workspace/artifacts/rasel-cloud && pnpm next start -p 5000"]
+
+[services.production.run.env]
+PORT = "5000"
+NODE_ENV = "production"
